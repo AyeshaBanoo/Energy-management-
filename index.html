@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartWatt — Energy Management</title>
+
+<!-- Google Fonts: Orbitron for techy headings, DM Sans for body -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+<!-- Chart.js library for drawing charts - loads from CDN (internet) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Our CSS -->
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar">
+<div class="nav-logo">⚡ SmartWatt</div>
+<div class="nav-status">
+<span class="status-dot"></span>
+System Live
+</div>
+</nav>
+
+<!-- ======= MAIN CONTENT ======= -->
+<main class="container">
+
+<!-- ---- SUMMARY CARDS ROW ---- -->
+<section class="summary-row">
+
+<!-- Total Power card -->
+<div class="summary-card">
+<div class="summary-icon">🔌</div>
+<div class="summary-info">
+<span class="summary-label">Total Power</span>
+<!-- id="total-power" is updated by JS -->
+<span class="summary-value" id="total-power">0 W</span>
+</div>
+</div>
+
+<!-- Active Devices card -->
+<div class="summary-card">
+<div class="summary-icon">💡</div>
+<div class="summary-info">
+<span class="summary-label">Active Devices</span>
+<span class="summary-value" id="active-count">0</span>
+</div>
+</div>
+
+<!-- Daily Cost card -->
+<div class="summary-card">
+<div class="summary-icon">💰</div>
+<div class="summary-info">
+<span class="summary-label">Daily Cost</span>
+<span class="summary-value" id="daily-cost">₹0.00</span>
+</div>
+</div>
+
+<!-- Monthly Bill card -->
+<div class="summary-card highlight">
+<div class="summary-icon">📋</div>
+<div class="summary-info">
+<span class="summary-label">Monthly Bill</span>
+<span class="summary-value" id="monthly-bill">₹0.00</span>
+</div>
+</div>
+
+</section>
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Appliance Control</h2>
+<div class="header-btns">
+<!-- Buttons to turn all on/off at once -->
+<button class="btn-all btn-all-on" onclick="setAll(true)">All ON</button>
+<button class="btn-all btn-all-off" onclick="setAll(false)">All OFF</button>
+</div>
+</div>
+
+<!-- Device cards grid - each device is one card -->
+<div class="devices-grid" id="devices-grid">
+<!-- Cards are created by JavaScript in script.js -->
+</div>
+</section>
+
+<!-- ---- CHARTS SECTION ---- -->
+<section class="section">
+<h2 class="section-title">Energy Analytics</h2>
+
+<div class="charts-row">
+
+<!-- Bar chart: power per device -->
+<div class="chart-card">
+<h3 class="chart-title">Power Usage per Device (W)</h3>
+<!-- canvas is where Chart.js draws the chart -->
+<canvas id="barChart"></canvas>
+</div>
+
+<!-- Doughnut chart: percentage share -->
+<div class="chart-card">
+<h3 class="chart-title">Usage Distribution</h3>
+<canvas id="doughnutChart"></canvas>
+</div>
+
+</div>
+
+<!-- Line chart: simulated usage over 24 hours -->
+<div class="chart-card" style="margin-top: 20px;">
+<h3 class="chart-title">Simulated 24-Hour Consumption (kWh)</h3>
+<canvas id="lineChart"></canvas>
+</div>
+
+</section>
+
+<!-- ---- BILL CALCULATOR SECTION ---- -->
+<section class="section">
+<h2 class="section-title">Bill Calculator</h2>
+
+<div class="bill-card">
+
+<div class="bill-inputs">
+
+<!-- Hours per day slider -->
+<div class="input-group">
+<label class="input-label">Hours Used Per Day</label>
+<div class="slider-row">
+<!-- oninput fires every time slider moves -->
+<input type="range" id="hours-slider" min="1" max="24" value="8" oninput="updateBill()"/>
+<span class="slider-val" id="hours-val">8 hrs</span>
+</div>
+</div>
+
+<!-- Rate per unit input -->
+<div class="input-group">
+<label class="input-label">Electricity Rate (₹ per kWh)</label>
+<input type="number" id="rate-input" value="6" min="1" max="20" oninput="updateBill()" class="number-input"/>
+</div>
+
+</div>
+
+<!-- Bill breakdown table -->
+<div class="bill-table">
+<div class="bill-row bill-header">
+<span>Device</span>
+<span>Power</span>
+<span>Daily kWh</span>
+<span>Monthly Cost</span>
+</div>
+<!-- Rows filled by JS -->
+<div id="bill-rows"></div>
+
+<!-- Total row at bottom -->
+<div class="bill-row bill-total">
+<span>TOTAL</span>
+<span id="bill-total-w">0 W</span>
+<span id="bill-total-kwh">0 kWh</span>
+<span id="bill-total-cost">₹0.00</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ---- TIPS SECTION ---- -->
+<section class="section">
+<h2 class="section-title">💡 Smart Saving Tips</h2>
+<div class="tips-grid" id="tips-grid">
+<!-- Tips filled by JS based on which devices are ON -->
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+SmartWatt — Smart Energy Management System &nbsp;|&nbsp; Built with HTML, CSS & JavaScript
+</footer>
+
+<!-- Our JavaScript file -->
+<script src="script.js"></script>
+
+</body>
+</html>
+
